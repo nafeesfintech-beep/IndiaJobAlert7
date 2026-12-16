@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.swp
+*.save
+credentials.json
+token.json
+.env
