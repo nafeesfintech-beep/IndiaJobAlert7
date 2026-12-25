@@ -1,83 +1,408 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IndiaJobAlert7 - Latest Jobs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndiaJobAlert7 - Latest Jobs in India</title>
+<meta name="description" content="Find the latest government and private jobs across India. Search jobs by category, state and qualification.">
+
 <style>
-:root{font-family:Arial,sans-serif;color:#172033;background:#f4f7fb}
-*{box-sizing:border-box}body{margin:0}
-header{background:#123b72;color:#fff;padding:26px 16px;text-align:center}
-header h1{margin:0 0 8px;font-size:30px}header p{margin:0;color:#dce9fa}
-main{max-width:1050px;margin:24px auto;padding:0 15px}
-.tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:18px}
-input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;background:white;font-size:15px}
-.summary{color:#526176;margin:10px 0 16px}
-.jobs{display:grid;gap:14px}
-.job{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;box-shadow:0 2px 8px #1020400a}
-.job h2{font-size:20px;margin:0 0 10px;color:#123b72}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.tag{background:#edf3fb;color:#234a78;padding:5px 9px;border-radius:20px;font-size:12px}
-.details{line-height:1.7;color:#39465a}
-.apply{display:inline-block;margin-top:12px;background:#17643a;color:white;text-decoration:none;padding:10px 16px;border-radius:7px;font-weight:bold}
-.empty{background:white;border:1px dashed #aab8ca;padding:28px;border-radius:12px;text-align:center;color:#526176}
-footer{text-align:center;color:#718096;padding:28px 12px;font-size:13px}
-@media(max-width:650px){.tools{grid-template-columns:1fr}header h1{font-size:25px}}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6fa;
+  color:#263445;
+}
+header{
+  background:#173e70;
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+}
+header h1{margin:0;font-size:30px}
+header p{margin:9px 0 0}
+.container{
+  max-width:1050px;
+  margin:25px auto;
+  padding:0 14px;
+}
+.filters{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:10px;
+  margin-bottom:18px;
+}
+input,select{
+  width:100%;
+  padding:14px;
+  border:1px solid #ccd4df;
+  border-radius:8px;
+  background:white;
+  font-size:15px;
+}
+#status{margin:15px 0;color:#526477}
+.job{
+  background:white;
+  padding:19px;
+  margin-bottom:15px;
+  border-radius:12px;
+  border:1px solid #e0e6ed;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.job h2{
+  margin:0 0 12px;
+  font-size:20px;
+  color:#173e70;
+  line-height:1.4;
+}
+.tags{margin-bottom:12px}
+.tag{
+  display:inline-block;
+  background:#eaf1fa;
+  color:#244b78;
+  padding:5px 10px;
+  border-radius:15px;
+  font-size:12px;
+  margin:2px 4px 2px 0;
+}
+.details{
+  line-height:1.9;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.job-button{
+  display:inline-block;
+  margin-top:13px;
+  padding:11px 18px;
+  border-radius:7px;
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+  background:#087443;
+}
+.read-button{background:#245b9b}
+.job-button:hover{opacity:.88}
+.empty{
+  background:white;
+  padding:25px;
+  text-align:center;
+  border-radius:10px;
+}
+.pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  margin:25px 0;
+}
+.pagination button{
+  border:0;
+  background:#173e70;
+  color:white;
+  padding:11px 20px;
+  border-radius:7px;
+  cursor:pointer;
+}
+.pagination button:disabled{
+  background:#aab5c2;
+  cursor:not-allowed;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  background:#173e70;
+  color:white;
+  margin-top:30px;
+  font-size:13px;
+}
+@media(max-width:700px){
+  .filters{grid-template-columns:1fr}
+  header h1{font-size:25px}
+  .job h2{font-size:18px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <h1>IndiaJobAlert7</h1>
   <p>Latest Government &amp; Private Job Updates</p>
 </header>
-<main>
-  <div class="tools">
-    <input id="search" type="search" placeholder="Search job title, organization or qualification">
+
+<main class="container">
+
+  <div class="filters">
+    <input id="search" type="search"
+      placeholder="Search job title, organization or qualification">
+
     <select id="category">
       <option value="">All Categories</option>
-      <option>Central Government</option><option>State Government</option>
-      <option>Private Jobs</option><option>Hospital & Healthcare</option>
-      <option>Hotel & Hospitality</option><option>Banking Jobs</option>
-      <option>IT Jobs</option><option>Work From Home</option>
+    </select>
+
+    <select id="state">
+      <option value="">All States</option>
     </select>
   </div>
-  <div class="summary" id="count">Loading jobs…</div>
-  <section class="jobs" id="jobs"></section>
+
+  <div class="filters">
+    <select id="qualification">
+      <option value="">All Qualifications</option>
+    </select>
+    <div></div>
+    <div></div>
+  </div>
+
+  <p id="status">Loading jobs...</p>
+  <section id="jobList"></section>
+
+  <div class="pagination">
+    <button id="previous">Previous</button>
+    <span id="pageNumber">Page 1</span>
+    <button id="next">Next</button>
+  </div>
+
 </main>
-<footer>IndiaJobAlert7 · Always verify details on the official recruitment website before applying.</footer>
+
+<footer>
+  IndiaJobAlert7 | Check the official notification before applying.
+</footer>
+
 <script>
-const jobsBox=document.getElementById('jobs');
-const searchBox=document.getElementById('search');
-const categoryBox=document.getElementById('category');
-let allJobs=[];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){
- const q=searchBox.value.trim().toLowerCase(), cat=categoryBox.value;
- const filtered=allJobs.filter(j=>{
-  const text=[j.title,j.organization,j.qualification,j.category].join(' ').toLowerCase();
-  return (!q||text.includes(q))&&(!cat||j.category===cat);
- });
- document.getElementById('count').textContent=`Showing ${filtered.length} of ${allJobs.length} jobs`;
- if(!filtered.length){
-  jobsBox.innerHTML='<div class="empty"><strong>No jobs to display yet.</strong><br>When job records are added to jobs.json, they will appear here automatically.</div>';
-  return;
- }
- jobsBox.innerHTML=filtered.map(j=>{
-  const link=String(j.apply_link||'');
-  const safeLink=/^https:\/\//i.test(link)?link:'#';
-  return `<article class="job">
-   <h2>${esc(j.title)}</h2>
-   <div class="meta"><span class="tag">${esc(j.category)}</span><span class="tag">${esc(j.organization)}</span></div>
-   <div class="details"><b>Qualification:</b> ${esc(j.qualification)}<br><b>Last Date:</b> ${esc(j.last_date)}</div>
-   <a class="apply" href="${esc(safeLink)}" target="_blank" rel="noopener">Apply Now</a>
-  </article>`;
- }).join('');
+const JOBS_URL = "./jobs.json";
+const PAGE_SIZE = 30;
+
+let allJobs = [];
+let filteredJobs = [];
+let currentPage = 1;
+
+const searchInput = document.getElementById("search");
+const categorySelect = document.getElementById("category");
+const stateSelect = document.getElementById("state");
+const qualificationSelect = document.getElementById("qualification");
+const jobList = document.getElementById("jobList");
+const statusBox = document.getElementById("status");
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(c){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[c];
+  });
 }
-fetch('./jobs.json').then(r=>{if(!r.ok)throw Error('jobs.json not found');return r.json()})
-.then(data=>{allJobs=Array.isArray(data)?data:[];render()})
-.catch(()=>{allJobs=[];render();document.getElementById('count').textContent='Job data file could not be loaded. Please add jobs.json to the repository.'});
-searchBox.addEventListener('input',render);
-categoryBox.addEventListener('change',render);
+
+function safeURL(value){
+  try{
+    const url = new URL(String(value || ""));
+    if(url.protocol === "https:") return url.href;
+  }catch(e){}
+  return "";
+}
+
+function getField(job, names){
+  for(const name of names){
+    if(job[name] !== undefined && job[name] !== null &&
+       String(job[name]).trim() !== ""){
+      return String(job[name]).trim();
+    }
+  }
+  return "";
+}
+
+function uniqueValues(values){
+  return [...new Set(values.filter(Boolean))]
+    .sort((a,b)=>a.localeCompare(b));
+}
+
+function fillSelect(select, values, firstText){
+  const oldValue = select.value;
+  select.innerHTML =
+    '<option value="">' + escapeHTML(firstText) + '</option>';
+
+  uniqueValues(values).forEach(value=>{
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    select.appendChild(option);
+  });
+
+  if([...select.options].some(o=>o.value===oldValue)){
+    select.value = oldValue;
+  }
+}
+
+function setupFilters(){
+  fillSelect(
+    categorySelect,
+    allJobs.map(j=>getField(j,["category","job_category"])),
+    "All Categories"
+  );
+
+  fillSelect(
+    stateSelect,
+    allJobs.map(j=>getField(j,["state","location","job_location"])),
+    "All States"
+  );
+
+  fillSelect(
+    qualificationSelect,
+    allJobs.map(j=>getField(j,["qualification","education"])),
+    "All Qualifications"
+  );
+}
+
+function filterJobs(){
+  const term = searchInput.value.toLowerCase().trim();
+  const category = categorySelect.value;
+  const state = stateSelect.value;
+  const qualification = qualificationSelect.value;
+
+  filteredJobs = allJobs.filter(job=>{
+    const title = getField(job,["title","job_title"]);
+    const org = getField(job,["organization","company","department"]);
+    const qual = getField(job,["qualification","education"]);
+    const cat = getField(job,["category","job_category"]);
+    const location = getField(job,["state","location","job_location"]);
+
+    const searchable = [title,org,qual,cat,location]
+      .join(" ").toLowerCase();
+
+    return (!term || searchable.includes(term)) &&
+      (!category || cat === category) &&
+      (!state || location === state) &&
+      (!qualification || qual === qualification);
+  });
+
+  currentPage = 1;
+  renderJobs();
+}
+
+function renderJobs(){
+  const total = filteredJobs.length;
+  const totalPages = Math.max(1,Math.ceil(total/PAGE_SIZE));
+
+  if(currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage-1)*PAGE_SIZE;
+  const pageJobs = filteredJobs.slice(start,start+PAGE_SIZE);
+
+  statusBox.textContent =
+    "Showing " + pageJobs.length + " of " + total +
+    " matching jobs (" + allJobs.length + " total records)";
+
+  document.getElementById("pageNumber").textContent =
+    "Page " + currentPage + " of " + totalPages;
+
+  document.getElementById("previous").disabled = currentPage <= 1;
+  document.getElementById("next").disabled = currentPage >= totalPages;
+
+  if(!pageJobs.length){
+    jobList.innerHTML =
+      '<div class="empty">No jobs found. Please try another search.</div>';
+    return;
+  }
+
+  jobList.innerHTML = pageJobs.map(job=>{
+    const title = getField(job,["title","job_title"]) || "Job Update";
+    const organization = getField(job,["organization","company","department"]);
+    const category = getField(job,["category","job_category"]);
+    const qualification = getField(job,["qualification","education"]);
+    const lastDate = getField(job,["last_date","lastDate"]);
+    const state = getField(job,["state","location","job_location"]);
+
+    const applyLink = safeURL(job.apply_link);
+    const sourceLink = safeURL(job.source_url || job.link);
+
+    let button = "";
+
+    if(applyLink){
+      button = '<a class="job-button" href="' +
+        escapeHTML(applyLink) +
+        '" target="_blank" rel="noopener noreferrer">Apply Now</a>';
+    }else if(sourceLink){
+      button = '<a class="job-button read-button" href="' +
+        escapeHTML(sourceLink) +
+        '" target="_blank" rel="noopener noreferrer">Read More</a>';
+    }
+
+    return `
+      <article class="job">
+        <h2>${escapeHTML(title)}</h2>
+
+        <div class="tags">
+          ${category ? '<span class="tag">'+escapeHTML(category)+'</span>' : ''}
+          ${state ? '<span class="tag">'+escapeHTML(state)+'</span>' : ''}
+        </div>
+
+        <div class="details">
+          ${organization ? '<b>Organization:</b> '+escapeHTML(organization)+'<br>' : ''}
+          ${qualification ? '<b>Qualification:</b> '+escapeHTML(qualification)+'<br>' : ''}
+          <b>Last Date:</b> ${escapeHTML(lastDate || "Check official notification")}
+        </div>
+
+        ${button}
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadJobs(){
+  try{
+    statusBox.textContent = "Loading job data...";
+
+    const response = await fetch(JOBS_URL + "?v=" + Date.now(), {
+      cache:"no-store"
+    });
+
+    if(!response.ok){
+      throw new Error("Could not load jobs.json");
+    }
+
+    const data = await response.json();
+
+    allJobs = Array.isArray(data) ? data :
+      (Array.isArray(data.jobs) ? data.jobs : []);
+
+    setupFilters();
+    filterJobs();
+
+  }catch(error){
+    console.error(error);
+    statusBox.textContent = "Unable to load jobs. Please try again later.";
+    jobList.innerHTML =
+      '<div class="empty">Job data could not be loaded.</div>';
+  }
+}
+
+searchInput.addEventListener("input",filterJobs);
+categorySelect.addEventListener("change",filterJobs);
+stateSelect.addEventListener("change",filterJobs);
+qualificationSelect.addEventListener("change",filterJobs);
+
+document.getElementById("previous").addEventListener("click",()=>{
+  if(currentPage>1){
+    currentPage--;
+    renderJobs();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+});
+
+document.getElementById("next").addEventListener("click",()=>{
+  if(currentPage < Math.ceil(filteredJobs.length/PAGE_SIZE)){
+    currentPage++;
+    renderJobs();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+});
+
+loadJobs();
 </script>
+
 </body>
 </html>
