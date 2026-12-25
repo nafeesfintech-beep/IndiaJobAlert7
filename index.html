@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndiaJobAlert7 - Latest Jobs</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#172033;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}
+header{background:#123b72;color:#fff;padding:26px 16px;text-align:center}
+header h1{margin:0 0 8px;font-size:30px}header p{margin:0;color:#dce9fa}
+main{max-width:1050px;margin:24px auto;padding:0 15px}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:18px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;background:white;font-size:15px}
+.summary{color:#526176;margin:10px 0 16px}
+.jobs{display:grid;gap:14px}
+.job{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;box-shadow:0 2px 8px #1020400a}
+.job h2{font-size:20px;margin:0 0 10px;color:#123b72}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tag{background:#edf3fb;color:#234a78;padding:5px 9px;border-radius:20px;font-size:12px}
+.details{line-height:1.7;color:#39465a}
+.apply{display:inline-block;margin-top:12px;background:#17643a;color:white;text-decoration:none;padding:10px 16px;border-radius:7px;font-weight:bold}
+.empty{background:white;border:1px dashed #aab8ca;padding:28px;border-radius:12px;text-align:center;color:#526176}
+footer{text-align:center;color:#718096;padding:28px 12px;font-size:13px}
+@media(max-width:650px){.tools{grid-template-columns:1fr}header h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>IndiaJobAlert7</h1>
+  <p>Latest Government &amp; Private Job Updates</p>
+</header>
+<main>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search job title, organization or qualification">
+    <select id="category">
+      <option value="">All Categories</option>
+      <option>Central Government</option><option>State Government</option>
+      <option>Private Jobs</option><option>Hospital & Healthcare</option>
+      <option>Hotel & Hospitality</option><option>Banking Jobs</option>
+      <option>IT Jobs</option><option>Work From Home</option>
+    </select>
+  </div>
+  <div class="summary" id="count">Loading jobs…</div>
+  <section class="jobs" id="jobs"></section>
+</main>
+<footer>IndiaJobAlert7 · Always verify details on the official recruitment website before applying.</footer>
+<script>
+const jobsBox=document.getElementById('jobs');
+const searchBox=document.getElementById('search');
+const categoryBox=document.getElementById('category');
+let allJobs=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ const q=searchBox.value.trim().toLowerCase(), cat=categoryBox.value;
+ const filtered=allJobs.filter(j=>{
+  const text=[j.title,j.organization,j.qualification,j.category].join(' ').toLowerCase();
+  return (!q||text.includes(q))&&(!cat||j.category===cat);
+ });
+ document.getElementById('count').textContent=`Showing ${filtered.length} of ${allJobs.length} jobs`;
+ if(!filtered.length){
+  jobsBox.innerHTML='<div class="empty"><strong>No jobs to display yet.</strong><br>When job records are added to jobs.json, they will appear here automatically.</div>';
+  return;
+ }
+ jobsBox.innerHTML=filtered.map(j=>{
+  const link=String(j.apply_link||'');
+  const safeLink=/^https:\/\//i.test(link)?link:'#';
+  return `<article class="job">
+   <h2>${esc(j.title)}</h2>
+   <div class="meta"><span class="tag">${esc(j.category)}</span><span class="tag">${esc(j.organization)}</span></div>
+   <div class="details"><b>Qualification:</b> ${esc(j.qualification)}<br><b>Last Date:</b> ${esc(j.last_date)}</div>
+   <a class="apply" href="${esc(safeLink)}" target="_blank" rel="noopener">Apply Now</a>
+  </article>`;
+ }).join('');
+}
+fetch('./jobs.json').then(r=>{if(!r.ok)throw Error('jobs.json not found');return r.json()})
+.then(data=>{allJobs=Array.isArray(data)?data:[];render()})
+.catch(()=>{allJobs=[];render();document.getElementById('count').textContent='Job data file could not be loaded. Please add jobs.json to the repository.'});
+searchBox.addEventListener('input',render);
+categoryBox.addEventListener('change',render);
+</script>
+</body>
+</html>
