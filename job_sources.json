@@ -1,0 +1,40 @@
+
+{
+  "categories": [
+    "Central Government",
+    "State Government",
+    "Railway Jobs",
+    "Banking Jobs",
+    "Defence Jobs",
+    "Teaching Jobs",
+    "Private Jobs",
+    "IT Jobs",
+    "Hospital & Healthcare",
+    "Hotel & Hospitality",
+    "Work From Home",
+    "Internship",
+    "Apprenticeship"
+  ],
+  "sources": [
+    {
+      "name": "UPSC",
+      "url": "https://upsc.gov.in/",
+      "category": "Central Government"
+    },
+    {
+      "name": "SSC",
+      "url": "https://ssc.gov.in/",
+      "category": "Central Government"
+    },
+    {
+      "name": "Railway Recruitment",
+      "url": "https://www.rrbapply.gov.in/",
+      "category": "Railway Jobs"
+    },
+    {
+      "name": "National Career Service",
+      "url": "https://www.ncs.gov.in/",
+      "category": "Private Jobs"
+    }
+  ]
+}
